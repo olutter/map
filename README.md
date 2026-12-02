@@ -19,7 +19,7 @@ Lightweight and powerful geographical `Map` widget for Flutter, supporting diffe
 
 ## Demo
 
-[Web Demo](https://xclud.github.io/flutter_map/)
+[Web Demo](https://olutter.github.io/map/)
 
 The web demo contains several examples demonstrating different aspects and usages of the project. From interactivity to polyline rendering.
 
