@@ -24,7 +24,7 @@ jobs:
       - run: cd example && flutter pub get
       - run: cd example && flutter test
       - name: Build Web App
-        run: cd example && flutter build web --base-href /flutter_map/
+        run: cd example && flutter build web --base-href /map/
       - name: Upload Artifacts
         uses: actions/upload-pages-artifact@v1
         with:
