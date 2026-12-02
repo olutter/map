@@ -1,6 +1,6 @@
 import 'package:example/utils/utils.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:latlng/latlng.dart';
 import 'package:map/map.dart';
 

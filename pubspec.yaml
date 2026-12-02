@@ -1,6 +1,6 @@
 name: map
 description: Geographical Map widget for flutter supporting different projections including EPSG4326/Mercator/WGS1984.
-version: 2.0.3
+version: 2.0.4
 homepage: https://pwa.ir
 repository: https://github.com/xclud/flutter_map
 
@@ -15,4 +15,4 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^3.0.0
+  flutter_lints: ^6.0.0

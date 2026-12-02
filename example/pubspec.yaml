@@ -26,13 +26,14 @@ dependencies:
     sdk: flutter
   platform: ^3.1.0
   go_router: any
+  material_ui: any
   map:
     path: ../
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^3.0.0
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

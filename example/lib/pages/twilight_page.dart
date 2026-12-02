@@ -8,7 +8,7 @@ import 'package:example/utils/utils.dart';
 import 'package:example/utils/twilight.dart';
 import 'package:example/utils/twilight_painter.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:latlng/latlng.dart';
 import 'package:map/map.dart';
 
@@ -165,7 +165,7 @@ class TwilightPageState extends State<TwilightPage> {
                       message: 'Moon',
                       child: Icon(
                         Icons.circle,
-                        color: Colors.blueGrey.withOpacity(0.8),
+                        color: Colors.blueGrey.withValues(alpha: 0.8),
                         size: 64,
                       ),
                     ),

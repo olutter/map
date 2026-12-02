@@ -2,6 +2,7 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - "lib/**/generated/**"
+    - build/**
   language:
     strict-raw-types: false
   errors:

@@ -1,5 +1,8 @@
-## [2.0.3]
+## [2.0.4]
 
+* Update to the latest flutter lint package.
+
+## [2.0.3]
 * Preserve tile widget state during map movement to prevent flickering with asynchronously loaded tiles.
 
 ## [2.0.2]

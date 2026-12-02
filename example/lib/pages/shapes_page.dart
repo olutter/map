@@ -4,7 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:example/utils/utils.dart';
 import 'package:example/utils/tile_servers.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:latlng/latlng.dart';
 import 'package:map/map.dart';
 
@@ -25,7 +25,7 @@ void _painter(Canvas canvas, List<Offset> points, Object? metadata) {
 
   final shape = Path()..addPolygon(points, true);
 
-  paint.color = basecolor.withOpacity(0.25);
+  paint.color = basecolor.withValues(alpha: 0.25);
   paint.style = PaintingStyle.fill;
   canvas.drawPath(shape, paint);
 

@@ -1,6 +1,6 @@
 part of '../../map.dart';
 
-/// Raster or Vector data for a specific [z, x, y] coordinate.
+/// Paints an array of [Shape]s on the [MapLayout].
 ///
 /// This class must be a child of [MapLayout].
 class ShapeLayer extends StatefulWidget {

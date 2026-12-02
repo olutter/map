@@ -13,44 +13,17 @@ class Sunriset {
   final int code;
 }
 
-/// <summary>
-/// Compute sunrise/sunset times UTC
-/// </summary>
-/// <param name="year">The year</param>
-/// <param name="month">The month of year</param>
-/// <param name="day">The day of month</param>
-/// <param name="lat">The latitude</param>
-/// <param name="lng">The longitude</param>
-/// <param name="tsunrise">The computed sunrise time (in seconds)</param>
-/// <param name="tsunset">The computed sunset time (in seconds)</param>
+/// Compute sunrise/sunset times UTC.
 Sunriset sunRiseSet(int year, int month, int day, double lat, double lng) {
   return calculate(year, month, day, lng, lat, sunriseSunsetAltitude, true);
 }
 
-/// <summary>
 /// Compute civil twilight times UTC
-/// </summary>
-/// <param name="year">The year</param>
-/// <param name="month">The month of year</param>
-/// <param name="day">The day of month</param>
-/// <param name="lat">The latitude</param>
-/// <param name="lng">The longitude</param>
-/// <param name="tsunrise">The computed civil twilight time at sunrise (in seconds)</param>
-/// <param name="tsunset">The computed civil twilight time at sunset (in seconds)</param>
 Sunriset civil(int year, int month, int day, double lat, double lng) {
   return calculate(year, month, day, lng, lat, civilTwilightAltitude, false);
 }
 
-/// <summary>
-/// Compute nautical twilight times UTC
-/// </summary>
-/// <param name="year">The year</param>
-/// <param name="month">The month of year</param>
-/// <param name="day">The day of month</param>
-/// <param name="lat">The latitude</param>
-/// <param name="lng">The longitude</param>
-/// <param name="tsunrise">The computed nautical twilight time at sunrise (in seconds)</param>
-/// <param name="tsunset">The computed nautical twilight time at sunset (in seconds)</param>
+/// Compute nautical twilight times UTC.
 Sunriset nautical(
   int year,
   int month,
@@ -69,16 +42,7 @@ Sunriset nautical(
   );
 }
 
-/// <summary>
-/// Compute astronomical twilight times UTC
-/// </summary>
-/// <param name="year">The year</param>
-/// <param name="month">The month of year</param>
-/// <param name="day">The day of month</param>
-/// <param name="lat">The latitude</param>
-/// <param name="lng">The longitude</param>
-/// <param name="tsunrise">The computed astronomical twilight time at sunrise (in seconds)</param>
-/// <param name="tsunset">The computed astronomical twilight time at sunset (in seconds)</param>
+/// Compute astronomical twilight times UTC.
 Sunriset astronomical(
   int year,
   int month,
@@ -97,41 +61,11 @@ Sunriset astronomical(
   );
 }
 
-/// <summary>
 /// The "workhorse" function for sun rise/set times
 /// Note: year,month,date = calendar date, 1801-2099 only.
 /// Eastern longitude positive, Western longitude negative
 /// Northern latitude positive, Southern latitude negative
 /// The longitude value IS critical in this function!
-/// </summary>
-/// <param name="year"></param>
-/// <param name="month"></param>
-/// <param name="day"></param>
-/// <param name="lon"></param>
-/// <param name="lat"></param>
-/// <param name="altit">
-/// the altitude which the Sun should cross
-/// Set to -35/60 degrees for rise/set, -6 degrees
-/// for civil, -12 degrees for nautical and -18
-/// degrees for astronomical twilight.
-/// </param>
-/// <param name="upper_limb">
-/// true -> upper limb, false -> center
-/// Set to true (e.g. 1) when computing rise/set
-/// times, and to false when computing start/end of twilight.
-/// </param>
-/// <param name="trise">where to store the rise time</param>
-/// <param name="tset">where to store the set time</param>
-/// <returns>
-///  0	=	sun rises/sets this day, times stored at trise and tset
-/// +1	=	sun above the specified "horizon" 24 hours.
-///			trise set to time when the sun is at south,
-///			minus 12 hours while *tset is set to the south
-///			time plus 12 hours. "Day" length = 24 hours
-/// -1	=	sun is below the specified "horizon" 24 hours
-///			"Day" length = 0 hours, *trise and *tset are
-///			both set to the time when the sun is at south.
-/// </returns>
 Sunriset calculate(
   int year,
   int month,
@@ -197,28 +131,8 @@ Sunriset calculate(
   return Sunriset._(rise, set, rc);
 }
 
-/* +++Date last modified: 05-Jul-1997 */
-/* Updated comments, 05-Aug-2013 */
-
-/*
-		SUNRISET.C - computes Sun rise/set times, start/end of twilight, and
-		the length of the day at any date and latitude
-		Written as DAYLEN.C, 1989-08-16
-		Modified to SUNRISET.C, 1992-12-01
-		(c) Paul Schlyter, 1989, 1992
-		Released to the public domain by Paul Schlyter, December 1992
-	*/
-
-/* Converted to C# by Mursaat 05-Feb-2017 */
-
-/// <summary>
 /// A function to compute the number of days elapsed since 2000 Jan 0.0
 /// (which is equal to 1999 Dec 31, 0h UT)
-/// </summary>
-/// <param name="y"></param>
-/// <param name="m"></param>
-/// <param name="d"></param>
-/// <returns></returns>
 int _daysSince2000Jan0(int y, int m, int d) {
   return (367 * y -
       ((7 * (y + ((m + 9) ~/ 12))) ~/ 4) +
@@ -227,30 +141,11 @@ int _daysSince2000Jan0(int y, int m, int d) {
       730530);
 }
 
-/// <summary>
 /// Note: year,month,date = calendar date, 1801-2099 only.
 /// Eastern longitude positive, Western longitude negative
 /// Northern latitude positive, Southern latitude negative
 /// The longitude value is not critical. Set it to the correct
 /// The latitude however IS critical - be sure to get it correct
-/// </summary>
-/// <param name="year">
-/// altit = the altitude which the Sun should cross
-/// Set to -35/60 degrees for rise/set, -6 degrees
-/// for civil, -12 degrees for nautical and -18
-/// degrees for astronomical twilight.
-/// </param>
-/// <param name="month"></param>
-/// <param name="day"></param>
-/// <param name="lon"></param>
-/// <param name="lat"></param>
-/// <param name="altit"></param>
-/// <param name="upper_limb">
-/// true -> upper limb, true -> center
-/// Set to true (e.g. 1) when computing day length
-/// and to false when computing day+twilight length.
-/// </param>
-/// <returns></returns>
 double dayLength(
   int year,
   int month,
@@ -312,15 +207,10 @@ double dayLength(
   return t;
 }
 
-/// <summary>
 /// Computes the Sun's ecliptic longitude and distance
 /// at an instant given in d, number of days since
 /// 2000 Jan 0.0.  The Sun's ecliptic latitude is not
 /// computed, since it's always very near 0.
-/// </summary>
-/// <param name="d"></param>
-/// <param name="lon"></param>
-/// <param name="r"></param>
 _SunPos _sunpos(double julianDay) {
   /* Compute mean elements */
 
@@ -410,7 +300,6 @@ double _rev180(double x) {
   return (x - 360.0 * (x * _inv360 + 0.5).floor());
 }
 
-/// <summary>
 /// This function computes GMST0, the Greenwich Mean Sidereal Time
 /// at 0h UT (i.e. the sidereal time at the Greenwhich meridian at
 /// 0h UT).  GMST is then the sidereal time at Greenwich at any
@@ -430,10 +319,6 @@ double _rev180(double x) {
 /// is equal to the Sun's mean longitude plus/minus 180 degrees!
 /// (if we neglect aberration, which amounts to 20 seconds of arc
 /// or 1.33 seconds of time)
-/// </summary>
-/// <param name="d"></param>
-/// <returns></returns>
-/// Private.
 double _gmst0(double d) {
   double sidtim0;
   /* Sidtime at 0h UT = L (Sun's mean longitude) + 180.0 degr  */
